@@ -2,7 +2,7 @@
   "scope": "查询优化器谓词下推裁决器，校验谓词依赖列掩码是否完全包含于子算子输出列掩码且不跨 volatile 屏障。",
   "domain": "谓词列掩码 0..7、子算子列掩码 1..7 与 volatile 标志 0..1 共 48 组谓词下推。",
   "mutant": [
-    "    let can_push = !volatile && core::subset_mask(pred_cols, child_cols);",
+    "    let can_push = !volatile && column_optimizer_core::subset_mask(pred_cols, child_cols);",
     "    let can_push = !volatile && (pred_cols & child_cols) != 0;"
   ]
 }

@@ -1,7 +1,7 @@
 namespace column_optimizer;
 
 import std;
-import .internal.core;
+import .internal.column_optimizer_core;
 
 struct PushDecision {
     ok:             bool = false,
@@ -19,7 +19,7 @@ fn push_predicate(pred_cols: i64, child_cols: i64, volatile: bool) -> PushDecisi
     if pred_cols <= 0 || child_cols <= 0 {
         return PushDecision { ok: false, rc: 1, pushed: false, remaining_mask: pred_cols };
     }
-    let can_push = !volatile && core::subset_mask(pred_cols, child_cols);
+    let can_push = !volatile && column_optimizer_core::subset_mask(pred_cols, child_cols);
     return PushDecision {
         ok:             true,
         rc:             0,

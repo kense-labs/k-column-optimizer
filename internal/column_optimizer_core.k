@@ -1,4 +1,4 @@
-namespace core;
+namespace column_optimizer_core;
 
 import std;
 
