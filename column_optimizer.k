@@ -10,12 +10,12 @@ struct PushDecision {
     remaining_mask: i64  = 0,
 }
 
-fn optimizer_diagnostic(rc: i64) -> const u8[:] {
+inline fn optimizer_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty predicate or child column mask";
 }
 
-fn push_predicate(pred_cols: i64, child_cols: i64, volatile: bool) -> PushDecision {
+inline fn push_predicate(pred_cols: i64, child_cols: i64, volatile: bool) -> PushDecision {
     if pred_cols <= 0 || child_cols <= 0 {
         return PushDecision { ok: false, rc: 1, pushed: false, remaining_mask: pred_cols };
     }
